@@ -1,0 +1,17 @@
+{
+  "description": "After a context compaction, reminds the session to reload the section-roles skill if it holds a section role.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'section-roles: if this session holds a section role (coordinator, explainer, advisor or executor-*), load the section-roles skill again before anything else.'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "section-roles",
+  "owner": { "name": "section-roles maintainers" },
+  "plugins": [
+    {
+      "name": "section-roles",
+      "description": "Four session roles (coordinator, explainer, executor, advisor) for a Claude desktop app session group.",
+      "source": "./"
+    }
+  ]
+}

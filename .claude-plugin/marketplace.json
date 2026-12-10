@@ -1,6 +1,9 @@
 {
   "name": "section-roles",
-  "owner": { "name": "section-roles maintainers" },
+  "description": "Marketplace for the section-roles plugin.",
+  "owner": {
+    "name": "section-roles maintainers"
+  },
   "plugins": [
     {
       "name": "section-roles",

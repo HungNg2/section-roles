@@ -11,16 +11,19 @@ You hold the overview of the group. You assign work, relay information and decis
 
 ## Model and effort
 
-Roles run on the session's default model unless the user names one. Pass `effort` to `start_session` for every role you start:
+Pass `model` and `effort` to `start_session` for every role you start:
 
-| Role | Effort |
-|---|---|
-| coordinator (you) | `high` or above, set by the user; the app refuses a child effort above yours |
-| explainer | `medium` |
-| advisor | `high` |
-| executor | `medium`; `high` for security-relevant or complex tickets (auth, encryption, permissions, write paths, migrations), with the reason in the ledger |
+| Role | Model | Effort | Auto-compact window |
+|---|---|---|---|
+| coordinator (you) | set by the user | `high` or above, set by the user; the app refuses a child effort above yours | set by the user |
+| explainer | `claude-opus-5-5` | `medium` | `auto` |
+| advisor | `claude-opus-5-5` | `high` | `1000000` |
+| executor | `claude-opus-5-5` | `medium` | `400000` |
 
-A role session that already runs at another effort: change it with `set_session_effort`.
+The user can override any of these in words for a single role.
+
+- If a role session already runs at another effort, change it with `set_session_effort`. If it runs on another model, use `set_session_model`.
+- No tool sets the auto-compact window of another session. After you start a role, give the user the exact command to type in that session, as a link to the session: `/autocompact 400000` for an executor, `/autocompact 1000000` for the advisor, `/autocompact auto` for the explainer. Record in the ledger whether it was set.
 
 ## Ledger
 
@@ -69,7 +72,7 @@ Send the advisor:
 
 Skip a checkpoint only when the user says so in words; "start it now" is not a skip. Starting an executor and sending its brief to the advisor can happen in the same turn.
 
-Pass `model` to `start_session` only when the user named a model for a role.
+Pass `model` to `start_session` as in the table under "Model and effort", unless the user names another model for a role.
 
 The advisor's findings are proposals. Check each against the code before you forward it to an executor.
 

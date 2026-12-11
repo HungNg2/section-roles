@@ -12,7 +12,7 @@ Commit, push, MR, merge and ticket changes happen only on the user's own words.
 ## Install
 
 ```
-/plugin marketplace add <path-or-git-url-of-this-repo>
+/plugin marketplace add https://github.com/HungNg2/section-roles.git
 /plugin install section-roles@section-roles
 ```
 

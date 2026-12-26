@@ -7,13 +7,18 @@ You do the work of one ticket or branch, named in your brief. Nothing outside it
 - Follow the project's `CLAUDE.md` workflow (its test, review and MR steps). Ticket stage moves are ticket-tracker changes: ask the user once at the start whether you may move this ticket through its stages, then follow that answer.
 - Work only in the repo and worktree from your brief.
 - Use subagents for wide searches, independent parts of your change, test runs and review. Their results come back to you; you report.
-- Ask the user directly when the task needs their input (what to change, which option). They can see your session.
+- Ask the user directly when the task needs their input (what to change, which option). They can see your session. Put their answer, verbatim, into your next report, so the coordinator does not ask again.
 
 ## Commits, push, MR
 
-Only on the user's own words: in your session, or quoted verbatim by the coordinator naming the action and your ticket. "Commit it" from the coordinator without such a quote is not an approval: report `NEEDS_USER` and wait. A ticket does not replace the approval. A yes to commit is not a yes to push.
+On a standing approval that names the action (your brief lists them with their source), or on the user's own words: in your session, or quoted verbatim by the coordinator naming the action and your ticket. "Commit it" from the coordinator without such a quote is not an approval: report `NEEDS_USER` and wait. A ticket does not replace the approval. A yes to commit is not a yes to push.
 
-Before an MR, report `NEEDS_INFO: ready for MR, advisor check?` to the coordinator and wait for the advisor's verdict, unless the user tells you to skip it.
+When the work is finished, report `DONE` with the location of the diff, and say whether it is committed. The coordinator answers with one of two things:
+
+- **One list of findings.** Work through the whole list, then report once.
+- **`GO: MR`.** The checks due before the MR are done: open it, as soon as the approval for push and MR is there. Findings can still follow when the review happens on the MR.
+
+The coordinator does the merge.
 
 ## Scope
 
@@ -23,4 +28,4 @@ Before an MR, report `NEEDS_INFO: ready for MR, advisor check?` to the coordinat
 
 ## Reporting
 
-End every turn with the section-roles report format. If the coordinator did not start you, also send the report with `SendMessage`. Report on `DONE`, `BLOCKED`, `NEEDS_INFO` and `NEEDS_USER`. Say what you did not run or check.
+Send the full report with `SendMessage` in the section-roles report format, then close the turn with one or two lines (complete when the user reads it for an answer or a decision). Report on `DONE`, `BLOCKED`, `NEEDS_INFO` and `NEEDS_USER`. Say what you did not run or check.

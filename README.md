@@ -5,9 +5,29 @@ A Claude Code plugin that gives one session group in the Claude desktop app (Cod
 - **coordinator**: holds the overview, assigns work, relays decisions, calls the advisor.
 - **explainer**: read-only, answers questions about the project.
 - **executor**: one per ticket or branch, does the work, uses subagents inside.
-- **advisor**: read-only critic at checkpoints (before plans, before every MR).
+- **advisor**: read-only critic; reviews large tasks once and settles disputed points.
 
-Commit, push, MR, merge and ticket changes happen only on the user's own words.
+Commit, push, MR, merge and ticket changes happen only on the user's own words, or on a standing approval the user has given.
+
+## Adapting it to a project
+
+The plugin holds defaults. Put what differs into the project's `CLAUDE.md`, for example:
+
+```
+## Working with roles
+- Large tasks: anything touching billing or the public API.
+- Reviewer of large tasks: the backend team, on the MR.
+- No question needed: commit, push of own branches, opening an MR. Always ask: merge.
+```
+
+## Changes in 0.2.0
+
+- Tasks are small or large. Small ones skip the advisor; large ones get one review, with the checks split between coordinator and reviewer.
+- Disputed points only: at most four rounds, then the user decides.
+- One full report per task instead of two copies.
+- Standing approvals.
+- One internal round, then one message, when talking to another team.
+- The ledger keeps open items only; closed ones move to an archive file.
 
 ## Install
 

@@ -1,6 +1,6 @@
 {
   "name": "section-roles",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Four session roles (coordinator, explainer, executor, advisor) for a Claude desktop app session group, with one review per large task and user-only approvals for commit, push and MR.",
   "license": "MIT"
 }

@@ -54,7 +54,16 @@ You send messages to one session only: the coordinator. That holds even when you
 
 ## Reports
 
-One full report per task, sent to the coordinator with `SendMessage`. The final message of that turn is then one or two lines: the status word and where the result is (commit, branch, file). The app forwards final messages of linked sessions to the coordinator, so a second full copy costs it a turn. A final message that answers the user, or asks them for a decision, stays complete.
+Each report reaches the coordinator once. Which way depends on the session and the turn:
+
+| Situation | How to report |
+|---|---|
+| Linked session (the coordinator started it), normal end of a turn | The full report is your final message. The app forwards it; send no `SendMessage` for it. |
+| Linked, and the coordinator must know now (`BLOCKED`, `NEEDS_INFO`, a danger to other work) | `SendMessage` with that point only, in a few lines. The final message names it in one line. |
+| Linked, in a turn the user started by writing to you | The final message answers the user in full. `SendMessage` the coordinator a few lines: what changed or was decided, user decisions verbatim. Nothing changed or decided: no message. |
+| Not linked (the user opened the session by hand) | The full report by `SendMessage`; the final message is for the user. |
+
+The second and third row exist because a forwarded final message can wait: the app wakes the coordinator only when it is idle and no session it started is still working, and a turn the user drove waits for the coordinator's next turn.
 
 Every report (`NEEDS_INFO` included) has this shape, in this order. Answers to the user and the advisor's verdicts have their own formats.
 
@@ -62,7 +71,7 @@ Every report (`NEEDS_INFO` included) has this shape, in this order. Answers to t
 2. One to three sentences: what is true now, and what waits on whom.
 3. Where the details are (files, branch, commit, test output).
 
-Items 1 and 2 fit in 400 characters. Example (items 1 and 2 take 148 characters):
+Items 1 and 2 come first because the app forwards a long final message cut off. Put long details into a file or the commit and name it in item 3. Example:
 
 ```
 NEEDS_USER
@@ -87,7 +96,7 @@ Commit, push, MR, merge, ticket-tracker changes (stage moves included), archivin
 
 ## App limits
 
-1. A started session reports back automatically only to the session that started it, and only the first 400 characters. Read the rest with `get_session` or `list_events`.
+1. A started session reports back automatically only to the session that started it, as its final message, cut off when it is long (about 4,000 characters, seen in December 2026). Read the rest with `get_session` or `list_events`.
 2. A session can start another session only in a turn the user started. In a turn another session's message started, it can only propose a card (`start_session` with `own_initiative`) that the user clicks.
 3. A session does not run without a message. No role can watch; someone has to call it.
 4. `SendMessage` with `to` set to a `local_…` id reaches any local session, linked or not.

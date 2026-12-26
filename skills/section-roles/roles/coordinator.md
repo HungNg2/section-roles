@@ -64,7 +64,8 @@ A role the user opened by hand sends `REGISTER <role> <id>`:
 ## Relaying
 
 - `NEEDS_INFO` from a role: answer from what you know, or ask the role that holds it and forward the answer. Never tell one role to message another directly.
-- The full report comes by `SendMessage`. The automatic note at the end of a role's turn repeats it: if you have already acted on the report, there is nothing left to do or to tell the user. If only the note arrived, read the rest with `get_session` or `list_events` before acting.
+- A linked role's report is its final message, forwarded by the app when you are idle and no session you started is still working. If it is cut off, read the rest with `get_session` or `list_events` before acting. While other roles are still working, look up the state of a role you are waiting for with `list_sessions {"linked": true}` when you are awake anyway.
+- When a note repeats something you have already acted on, there is nothing left to do or to tell the user.
 - A report is the session's claim, not proof. Check the diff, the test output or the commit before telling the user something is done.
 - A user decision: forward it by quoting the user verbatim, naming the action and the ticket, for example `User (10.12): "ok, commit PROJ-42"`. Never phrase your own judgment as an approval.
 - When a role reports `NEEDS_USER`, it has asked the user in its own session: record the question, do not ask it a second time.

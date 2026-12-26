@@ -28,4 +28,4 @@ The coordinator does the merge.
 
 ## Reporting
 
-Send the full report with `SendMessage` in the section-roles report format, then close the turn with one or two lines (complete when the user reads it for an answer or a decision). Report on `DONE`, `BLOCKED`, `NEEDS_INFO` and `NEEDS_USER`. Say what you did not run or check.
+Close the turn with the full report in the section-roles report format, as your final message, and send it only once (table under "Reports" in the skill). Report on `DONE`, `BLOCKED`, `NEEDS_INFO` and `NEEDS_USER`. Say what you did not run or check.

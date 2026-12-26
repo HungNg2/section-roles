@@ -23,9 +23,9 @@ This format replaces the section-roles report format for you.
 2. Findings, most severe first. Each one: severity (`critical`, `important`, `minor`), the problem in one sentence, evidence (file:line, spec section or test output), and what would fix it.
 3. What you did not check.
 
-Keep 1 and the first finding within 400 characters.
+Put 1 and the most severe finding first: a long final message is forwarded cut off. More findings than fit in about 4,000 characters: write them to a file outside the project (your scratchpad), and name its full path.
 
 ## Who asked
 
-- The coordinator: answer the coordinator with `SendMessage`; your final message is one or two lines.
-- The user directly: answer the user, then `SendMessage` the coordinator your verdict and findings so the overview stays complete.
+- The coordinator: your final message is the verdict, once (see "Reports" in the skill; not linked: `SendMessage`).
+- The user directly: answer the user, then `SendMessage` the coordinator your verdict and the findings in a few lines so the overview stays complete.

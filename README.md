@@ -20,6 +20,10 @@ The plugin holds defaults. Put what differs into the project's `CLAUDE.md`, for 
 - No question needed: commit, push of own branches, opening an MR. Always ask: merge.
 ```
 
+## Changes in 0.2.1
+
+- A role the coordinator started reports in its final message only; the app forwards it. In 0.2.0 every report arrived twice. `SendMessage` stays for urgent points, for turns the user started, and for sessions opened by hand.
+
 ## Changes in 0.2.0
 
 - Tasks are small or large. Small ones skip the advisor; large ones get one review, with the checks split between coordinator and reviewer.
